@@ -1,0 +1,19 @@
+groups:
+  - name: enterprise-infrastructure-slo-alerts
+    interval: 1m
+    rules:
+      - alert: HighSustainedNodeCPU
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sustained CPU > 90% on {{ $labels.instance }}"
+
+      - alert: CriticalDiskSpaceRemaining
+        expr: (node_filesystem_avail_bytes{fstype!="tmpfs"} / node_filesystem_size_bytes{fstype!="tmpfs"}) * 100 < 10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk free space below 10% on {{ $labels.instance }} ({{ $labels.mountpoint }})"

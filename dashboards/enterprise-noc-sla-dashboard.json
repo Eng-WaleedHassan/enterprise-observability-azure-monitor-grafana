@@ -1,0 +1,41 @@
+{
+  "title": "Enterprise NOC & 99.95% SLO Executive Overview",
+  "uid": "ent-noc-slo-v1",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "30-Day Hybrid Fleet Availability (%)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Cluster CPU & Memory Saturation",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 16,
+        "h": 6
+      }
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Active Sev1 / Sev2 Alerts",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 8
+      }
+    }
+  ]
+}
